@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virgilio A. Bulac Jr. — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --paper: #f5f1eb;
+    --accent: #c84b2f;
+    --muted: #7a7066;
+    --line: #d4cdc4;
+    --card: #eeeae3;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.5;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .name-block h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .name-block h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .tagline {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .contact-block {
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .contact-block a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .contact-block a:hover { border-color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 48px;
+  }
+
+  /* ── SECTION ── */
+  section {
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  section:nth-child(1) { animation-delay: 0.1s; }
+  section:nth-child(2) { animation-delay: 0.2s; }
+  section:nth-child(3) { animation-delay: 0.3s; }
+  section:nth-child(4) { animation-delay: 0.4s; }
+
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ── OBJECTIVE ── */
+  .objective p {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: #2a2520;
+  }
+
+  /* ── SKILLS ── */
+  .skill-group {
+    margin-bottom: 20px;
+  }
+
+  .skill-group-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    color: var(--ink);
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .tag:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* ── PROJECTS ── */
+  .project-item {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .project-item:last-child { border-bottom: none; }
+
+  .project-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--line);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 28px;
+  }
+
+  .project-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .project-tech {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar section:nth-child(1) { animation-delay: 0.2s; }
+  .sidebar section:nth-child(2) { animation-delay: 0.35s; }
+  .sidebar section:nth-child(3) { animation-delay: 0.5s; }
+
+  /* ── EDUCATION CARD ── */
+  .edu-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 22px 20px;
+    border-radius: 2px;
+  }
+
+  .edu-degree {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  .edu-school {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #c8b89a;
+    letter-spacing: 0.05em;
+  }
+
+  .edu-year {
+    margin-top: 12px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── PERSONAL INFO ── */
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8rem;
+    gap: 12px;
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-key {
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .info-val {
+    color: var(--ink);
+    font-weight: 500;
+    text-align: right;
+  }
+
+  /* ── ACCENT STRIPE ── */
+  .accent-stripe {
+    width: 4px;
+    height: 60px;
+    background: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  header { animation-delay: 0s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 620px) {
+    .page { padding: 36px 24px 60px; }
+    header { grid-template-columns: 1fr; }
+    .contact-block { text-align: left; }
+    .body-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="name-block">
+      <h1>Virgilio A.<br><em>Bulac Jr.</em></h1>
+      <p class="tagline">Junior Software Developer</p>
+    </div>
+    <div class="contact-block">
+      Bool District, Tagbilaran City<br>
+      Bohol, Philippines<br>
+      <a href="mailto:junjunbulac@gmail.com">junjunbulac@gmail.com</a><br>
+      09123456789
+    </div>
+  </header>
+
+  <div class="body-grid">
+
+    <!-- MAIN COLUMN -->
+    <main>
+
+      <section class="objective">
+        <div class="section-label">Objective</div>
+        <p>To obtain a Junior Software Developer position where I can apply my knowledge in programming and continue to grow in the field of Computer Science.</p>
+      </section>
+
+      <section>
+        <div class="section-label">Skills</div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Programming</div>
+          <div class="skill-tags">
+            <span class="tag">C</span>
+            <span class="tag">Java</span>
+            <span class="tag">Python</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Technical</div>
+          <div class="skill-tags">
+            <span class="tag">Computer Troubleshooting</span>
+            <span class="tag">Hardware Maintenance</span>
+            <span class="tag">Software Configuration</span>
+            <span class="tag">Basic Networking</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-title">Soft Skills</div>
+          <div class="skill-tags">
+            <span class="tag">Logical Thinking</span>
+            <span class="tag">Debugging</span>
+            <span class="tag">Teamwork</span>
+            <span class="tag">Communication</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label">Projects</div>
+
+        <div class="project-item">
+          <div class="project-num">01</div>
+          <div>
+            <div class="project-name">Simple Student Record System</div>
+            <div class="project-tech">C Language</div>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-num">02</div>
+          <div>
+            <div class="project-name">Basic Website Design</div>
+            <div class="project-tech">HTML &amp; CSS</div>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-num">03</div>
+          <div>
+            <div class="project-name">Calculator Program</div>
+            <div class="project-tech">Java</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <section>
+        <div class="accent-stripe"></div>
+        <div class="section-label">Education</div>
+        <div class="edu-card">
+          <div class="edu-degree">Bachelor of Science in Computer Science</div>
+          <div class="edu-school">University of Bohol</div>
+          <div class="edu-year">Class of 2026</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label">Personal Info</div>
+
+        <div class="info-row">
+          <span class="info-key">Birthday</span>
+          <span class="info-val">Dec 3, 2006</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Nationality</span>
+          <span class="info-val">Filipino</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Civil Status</span>
+          <span class="info-val">Single</span>
+        </div>
+      </section>
+
+    </aside>
+  </div>
+</div>
+</body>
+</html>
